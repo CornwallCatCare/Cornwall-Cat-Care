@@ -226,7 +226,7 @@ ${page(9, "Accessibility and checking", `
 <li>the logo files are missing</li></ul>
 <h3>Before you publish anything</h3>
 <div class="card"><ul><li>Run <code>node scripts/brand-check.mjs</code></li><li>Look at the change in light and dark mode, on a phone and a desktop</li><li>Tick the brand checklist in the pull request</li><li>Changing the brand itself? Update tokens.json, styles.css, BRAND.md and this PDF together, and say why</li></ul></div>
-<div class="foot">Cornwall Cat Care · St Newlyn East, Cornwall · cornwallcatcare@hotmail.com · @cornwallcatcare</div>
+<div class="foot">Cornwall Cat Care · St Newlyn East, Cornwall · hello@cornwallcatcare.co.uk · @cornwallcatcare</div>
 `)}
 </body></html>`;
 

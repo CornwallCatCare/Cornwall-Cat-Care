@@ -25,7 +25,7 @@ Cornwall Cat Care is a small, local cat-sitting service run by Allana from St Ne
 
 - Always write **Cornwall Cat Care**: three words, each capitalised. Never "Cornwall Catcare", "Cornwall Cat-Care", "CCC" or "Cornish Cat Care".
 - In the logo lettering it is set in capitals (CORNWALL / CAT CARE); in running text it is never in all caps.
-- Handles and addresses stay as they are: `@cornwallcatcare`, `cornwallcatcare@hotmail.com`.
+- Handles and addresses stay as they are: `@cornwallcatcare`, `hello@cornwallcatcare.co.uk`.
 - Refer to Allana by her first name. Her cats are **Zeus** (black and white) and **Loki** (black).
 
 ## 3. Logo

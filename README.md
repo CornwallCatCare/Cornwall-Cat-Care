@@ -10,7 +10,7 @@ Static site (no build step) with a booking enquiry form, live price estimate and
 - `BRAND.md`, `brand/` – brand guidelines; `node scripts/brand-check.mjs` checks the site against them
 
 ## Booking emails (Web3Forms)
-1. Go to https://web3forms.com, enter `cornwallcatcare@hotmail.com` and request an access key. It arrives by email.
+1. Go to https://web3forms.com, enter `hello@cornwallcatcare.co.uk` and request an access key. It arrives by email.
 2. Paste it into `config.js` as `web3formsKey`. The key is safe to publish.
 3. Each booking request then arrives as an email; reply to it to answer the customer directly.
 

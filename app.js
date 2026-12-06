@@ -17,7 +17,7 @@
 if (document.getElementById("form")) {
   const PRICES = { single: { label: 'Single visit', day: 15, visits: 1 }, two: { label: 'Two separate visits', day: 27, visits: 2 }, extended: { label: 'Extended visit', day: 22, visits: 1 } };
   const EXTRA_CAT = { 1: 0, 2: 0, 3: 3, 4: 6, 5: 9 }; // per visit, on top of the day price
-  const EMAIL = 'cornwallcatcare@hotmail.com';
+  const EMAIL = 'hello@cornwallcatcare.co.uk';
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const $ = (s) => document.querySelector(s);
   const form = $('#form');
