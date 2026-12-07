@@ -200,16 +200,10 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 .legal ul{padding-left:1.2em}.legal li{margin:6px 0}
 @media (max-width:760px){.legal-in{grid-template-columns:minmax(0,1fr)}.legal-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px}}
 
-/* First-visit welcome: Zeus and Loki chase a ball of wool (intro.js). Never blocks the page; off for reduced motion. */
-.cat-intro{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.ci-cat,.ci-ball{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.ci-body{position:absolute;inset:0;transform-origin:50% 92%}
-.ci-art{position:absolute;max-width:none;display:block}
-.ci-armclip{position:absolute;left:0;right:0;top:0;overflow:hidden}
-.ci-paw{transform-origin:45px 123px}.ci-arm{transform-origin:45px 90px}
-.ci-ball{width:88px;height:88px}
-.ci-ball svg{display:block;width:88px;height:88px;overflow:visible}
-.cat-intro .wool{fill:var(--pink)}
-.cat-intro .strand{fill:none;stroke:color-mix(in srgb,var(--pink) 70%,var(--ink));stroke-width:2.4;stroke-linecap:round;opacity:.55}
-.cat-intro .thread{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round}
-.cat-intro .shine{fill:none;stroke:var(--logo-ground);stroke-width:4;stroke-linecap:round;opacity:.6}
+/* First-visit welcome: the logo cats come to life (intro.js). Any tap, scroll or key skips it; off for reduced motion. */
+.cat-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .5s ease}
+.cat-intro.ci-out{opacity:0;pointer-events:none}
+.ci-video{width:min(640px,92vw,95vh);height:auto;-webkit-mask-image:radial-gradient(closest-side,black 82%,transparent);mask-image:radial-gradient(closest-side,black 82%,transparent)}
+.ci-skip{position:absolute;right:max(16px,4vw);bottom:max(16px,4vh);min-height:44px;padding:8px 20px;border-radius:var(--r-pill);border:1.5px solid var(--line);
+  background:transparent;color:var(--muted);font:600 15px "Nunito Sans",sans-serif;cursor:pointer}
+@media (prefers-color-scheme:dark){.ci-video{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-lg);width:min(560px,86vw,85vh)}}
