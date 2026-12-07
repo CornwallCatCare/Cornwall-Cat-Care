@@ -1,0 +1,77 @@
+/* Enquiry 2: the step-by-step "plan your cat's stay" enquiry (hidden trial page, enquiry2.html).
+   Brand rules: BRAND.md. Tokens only; radii use --r-*. */
+.q-head p{color:inherit}
+.q-band{background:var(--blush)}
+.q-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+
+/* progress panel */
+.q-hud{position:sticky;top:90px;display:flex;flex-direction:column;gap:14px;background:var(--deep);color:var(--on-deep);border-radius:var(--r);padding:22px;box-shadow:0 30px 60px -30px rgba(47,74,58,.45)}
+.q-track{position:relative;height:44px;border-radius:var(--r-pill);background:color-mix(in srgb,currentColor 14%,transparent)}
+.q-trail{position:absolute;inset:0 auto 0 0;width:0;border-radius:var(--r-pill);background:color-mix(in srgb,currentColor 22%,transparent);transition:width .5s ease}
+.q-runner{position:absolute;top:50%;left:0;width:48px;height:auto;transform:translate(4px,-50%);background:var(--logo-ground);border-radius:var(--r-sm);padding:3px;transition:left .5s ease}
+.q-level{margin:0;font:600 19px "Josefin Sans",system-ui,sans-serif}
+.q-jar{background:color-mix(in srgb,currentColor 10%,transparent);border-radius:var(--r-md);padding:14px}
+.q-jar-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.q-jar-head strong{font:700 28px "Josefin Sans",system-ui,sans-serif}
+.q-meter{height:12px;margin-top:8px;border-radius:var(--r-pill);background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
+.q-meter span{display:block;height:100%;width:0;background:var(--pink);border-radius:var(--r-pill);transition:width .5s ease}
+.q-small{font-size:14px;opacity:.85;margin:6px 0 0}
+.q-est{display:flex;flex-direction:column;gap:2px}
+.q-est strong{font:700 clamp(36px,5vw,48px)/1.05 "Josefin Sans",system-ui,sans-serif}
+.q-est .q-small{margin:0}
+.q-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.q-badges:empty{display:none}
+.q-badges li{background:var(--pink);color:var(--on-pink);border-radius:var(--r-pill);padding:4px 12px;font-size:14px;font-weight:700;animation:q-pop .35s ease}
+.q-badges li::before{content:"♥ "}
+
+/* steps */
+.q-stage{position:relative}
+.q-step{display:flex;flex-direction:column;gap:16px;animation:q-in .3s ease}
+.q-step legend{display:block;font:700 clamp(24px,3vw,32px)/1.15 "Josefin Sans",system-ui,sans-serif;color:var(--deep);margin-bottom:12px;padding:0}
+.q-kicker{display:block;font:800 14px "Nunito Sans",system-ui,sans-serif;color:var(--sage);margin-bottom:6px}
+.q-hint{margin:0;color:var(--muted)}
+.q-pick{display:grid;gap:10px}
+.q-cats{grid-template-columns:repeat(6,minmax(0,1fr))}
+.q-svc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.q-pick label{cursor:pointer;font-weight:400}
+.q-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.q-pick span{display:flex;flex-direction:column;justify-content:center;gap:2px;height:100%;min-height:72px;border:1.5px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--bg);color:var(--muted);font-size:14px;transition:transform .15s,border-color .15s,background .15s}
+.q-cats span{align-items:center;text-align:center}
+.q-pick b{font:700 22px "Josefin Sans",system-ui,sans-serif;color:var(--ink)}
+.q-svc b{font-size:19px}
+.q-pick i{font-style:normal;font:700 20px "Josefin Sans",system-ui,sans-serif;color:var(--deep);margin-top:6px}
+.q-pick label:hover span{transform:translateY(-2px);border-color:var(--sage)}
+.q-pick input:checked+span{border-color:var(--deep);background:var(--ok);box-shadow:inset 0 0 0 1px var(--deep)}
+.q-pick input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.q-nav{display:flex;gap:12px;justify-content:space-between;margin-top:4px}
+.q-nav .btn:last-child{margin-left:auto;min-width:160px}
+.q-review{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 18px;margin:0;background:var(--bg);border-radius:var(--r-md);padding:16px 18px}
+.q-review dt{font-weight:700}
+.q-review dd{margin:0;color:var(--muted)}
+.q-review button{font:700 14px "Nunito Sans",system-ui,sans-serif;background:none;border:0;padding:0 0 0 8px;color:var(--deep);text-decoration:underline;cursor:pointer;min-height:24px}
+
+/* reward toast */
+.q-toast{position:absolute;right:16px;top:-14px;margin:0;background:var(--pink);color:var(--on-pink);border-radius:var(--r-pill);padding:8px 16px;font-weight:700;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 18px 40px -24px rgba(47,74,58,.5)}
+.q-toast.show{opacity:1;transform:none}
+
+/* finish */
+.q-done{text-align:center;align-items:center}
+.q-burst{display:grid;place-items:center;width:150px;height:150px;border-radius:var(--r-round);background:var(--logo-ground);border:8px solid var(--pink);animation:q-pop .5s ease}
+.q-burst img{width:110px}
+.q-final{font:600 22px "Josefin Sans",system-ui,sans-serif;color:var(--sage);margin:0}
+.q-done #fallback{text-align:left;width:100%}
+
+@keyframes q-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes q-pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+
+@media (max-width:860px){
+  .q-grid{grid-template-columns:minmax(0,1fr)}
+  .q-hud{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px;align-items:start}
+  .q-track,.q-level,.q-badges{grid-column:1/-1}
+  .q-hud .q-small#jarNote{display:none}
+}
+@media (max-width:620px){
+  .q-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .q-svc{grid-template-columns:minmax(0,1fr)}
+  .q-toast{position:fixed;top:auto;bottom:16px;right:16px;left:16px;text-align:center}
+}

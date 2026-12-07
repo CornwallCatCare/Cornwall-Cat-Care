@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your cat's stay | Cornwall Cat Care</title>
+<!-- Hidden trial page: not linked from the menu and kept out of search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Plan your cat's stay with Cornwall Cat Care, one step at a time.">
+<link rel="icon" href="img/cats-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="enquiry2.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#home"><img src="img/cats-mark.webp" alt="" width="54" height="29"><span>Cornwall Cat Care</span></a>
+  <nav class="nav"><a href="index.html#home">Home</a><a href="index.html#prices">Prices</a><a href="index.html#about">About</a><a class="btn sm" href="index.html#book">Book</a></nav>
+</header>
+<main>
+<section class="phead ph-book q-head">
+  <div class="wrap">
+    <h1>Plan your cat's stay</h1>
+    <p>Eight quick steps. Zeus and Loki will keep score, and fill the treat jar as you go.</p>
+  </div>
+</section>
+
+<section class="band q-band">
+  <div class="wrap q-grid">
+    <aside class="q-hud" aria-label="Your progress">
+      <div class="q-track" aria-hidden="true">
+        <div class="q-trail" id="trail"></div>
+        <img class="q-runner" id="runner" src="img/cats-mark.webp" alt="" width="54" height="29">
+      </div>
+      <p class="q-level"><span id="levelNum">Step 1</span> of 8 · <span id="levelName">Hello</span></p>
+
+      <div class="q-jar">
+        <div class="q-jar-head"><span>Treat jar</span><strong id="treats">0</strong></div>
+        <div class="q-meter" role="progressbar" aria-label="Treat jar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
+        <p class="q-small" id="jarNote">Every answer adds treats. Optional extras add bonus treats.</p>
+      </div>
+
+      <div class="q-est">
+        <span class="q-small">Estimate so far</span>
+        <strong id="qTotal">–</strong>
+        <span class="q-small" id="qDetail">Pick a visit and your dates</span>
+      </div>
+
+      <ul class="q-badges" id="badges" aria-label="Badges earned"></ul>
+    </aside>
+
+    <div class="q-stage">
+      <form id="quest" novalidate>
+        <!-- 1 -->
+        <fieldset class="q-step" data-step="1" data-name="Hello">
+          <legend><span class="q-kicker">Step 1</span>First things first, what's your name?</legend>
+          <p class="q-hint">So I know who I'm chatting to.</p>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="q-step" data-step="2" data-name="Your cats" hidden>
+          <legend><span class="q-kicker">Step 2</span>How many cats will I be looking after?</legend>
+          <div class="q-pick q-cats">
+            <label><input type="radio" name="cats" value="1"><span><b>1</b>cat</span></label>
+            <label><input type="radio" name="cats" value="2"><span><b>2</b>cats</span></label>
+            <label><input type="radio" name="cats" value="3"><span><b>3</b>cats</span></label>
+            <label><input type="radio" name="cats" value="4"><span><b>4</b>cats</span></label>
+            <label><input type="radio" name="cats" value="5"><span><b>5</b>cats</span></label>
+            <label><input type="radio" name="cats" value="6+"><span><b>6+</b>cats</span></label>
+          </div>
+          <label><span>Their names <em>(optional, bonus treats)</em></span><input name="catNames" placeholder="e.g. Pickle and Bramble"></label>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="q-step" data-step="3" data-name="Visit type" hidden>
+          <legend><span class="q-kicker">Step 3</span>Which visit suits your cats best?</legend>
+          <div class="q-pick q-svc">
+            <label><input type="radio" name="service" value="single"><span><b>Single visit</b>30 min once a day<i>£15/day</i></span></label>
+            <label><input type="radio" name="service" value="two"><span><b>Two visits</b>Morning and evening, 30 min each<i>£27/day</i></span></label>
+            <label><input type="radio" name="service" value="extended"><span><b>Extended visit</b>45 to 60 min of fuss and play<i>£22/day</i></span></label>
+          </div>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="q-step" data-step="4" data-name="Dates" hidden>
+          <legend><span class="q-kicker">Step 4</span>When are you away?</legend>
+          <div class="row">
+            <label>First visit<input name="start" type="date" required></label>
+            <label>Last visit<input name="end" type="date" required></label>
+          </div>
+          <p class="q-hint" id="daysNote" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- 5 -->
+        <fieldset class="q-step" data-step="5" data-name="Where" hidden>
+          <legend><span class="q-kicker">Step 5</span>Where do your cats live?</legend>
+          <p class="q-hint">I'm based in St Newlyn East. Travel within 6 miles is free, then 55p per mile.</p>
+          <label>Postcode<input name="postcode" autocomplete="postal-code" required placeholder="e.g. TR8 5"></label>
+        </fieldset>
+
+        <!-- 6 -->
+        <fieldset class="q-step" data-step="6" data-name="Contact" hidden>
+          <legend><span class="q-kicker">Step 6</span>How can I get back to you?</legend>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label><span>Phone <em>(optional, bonus treats)</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+        </fieldset>
+
+        <!-- 7 -->
+        <fieldset class="q-step" data-step="7" data-name="Insider tips" hidden>
+          <legend><span class="q-kicker">Step 7</span>Any insider tips about your cats?</legend>
+          <p class="q-hint">Favourite hiding spots, feeding, medication, key collection. Optional, but every tip earns treats.</p>
+          <label><span>Tips for me <em>(optional)</em></span><textarea name="notes" rows="4" placeholder="Bramble hides under the bed when the doorbell goes…"></textarea></label>
+          <label class="check"><input type="checkbox" name="meet" checked> I'd like a free meet &amp; greet first</label>
+        </fieldset>
+
+        <!-- 8 -->
+        <fieldset class="q-step" data-step="8" data-name="Send" hidden>
+          <legend><span class="q-kicker">Step 8</span>Here's your plan</legend>
+          <dl class="q-review" id="review"></dl>
+          <p class="q-hint">I'll reply to confirm I'm free and the final price.</p>
+        </fieldset>
+
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="err" id="err" role="alert" hidden></p>
+        <div class="q-nav">
+          <button type="button" class="btn ghost" id="back" hidden>Back</button>
+          <button type="submit" class="btn" id="next">Next</button>
+        </div>
+      </form>
+
+      <div class="done q-done" id="done" hidden>
+        <div class="q-burst" aria-hidden="true"><img src="img/cats-mark.webp" alt="" width="120" height="66"></div>
+        <h2 id="doneTitle">Thank you!</h2>
+        <p id="doneMsg">Your plan is with me. I'll be in touch soon to confirm I'm free.</p>
+        <p class="q-final">Treat jar: <strong id="finalTreats">0</strong> · <span id="finalBadges">0</span> badges</p>
+        <div id="fallback" hidden>
+          <p>Please send it by email instead. Here it is, ready to copy:</p>
+          <pre id="fbText"></pre>
+          <div class="cta"><button type="button" class="btn" id="copy">Copy enquiry</button><a class="btn ghost" id="mail" href="#">Open in email</a></div>
+          <p class="small">Email: hello@cornwallcatcare.co.uk</p>
+        </div>
+      </div>
+      <p class="q-toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band foot">
+  <div class="wrap foot-grid">
+    <div><img src="img/cats-mark.webp" alt="" width="120" height="66"><p class="fname">Cornwall Cat Care</p><p class="small">Fully insured · Enhanced DBS checked · Experienced with cats and their individual needs</p></div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>Email: <a href="mailto:hello@cornwallcatcare.co.uk">hello@cornwallcatcare.co.uk</a></p>
+      <p>Facebook: <a href="https://www.facebook.com/search/top?q=Cornwall%20Cat%20Care">Cornwall Cat Care</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/cornwallcatcare/">@cornwallcatcare</a></p>
+    </div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="enquiry2.js"></script>
+</body>
+</html>

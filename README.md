@@ -4,6 +4,7 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 
 ## Files
 - `index.html` with four pages (Home, Prices, About, Book) switched by the menu, `styles.css`, `app.js` – the site
+- `enquiry2.html`, `enquiry2.css`, `enquiry2.js` – hidden trial page: a step-by-step, game-style version of the enquiry form (treat jar, badges). Not linked from the menu and marked noindex; open it at /enquiry2.html. Sends through the same Web3Forms key, with "Sent from: Enquiry 2" in the email. Its prices must match `app.js`.
 - `config.js` – the Web3Forms access key that emails booking requests to Allana
 - `img/` – logo and photos
 - `BRAND.md`, `brand/` – brand guidelines; `node scripts/brand-check.mjs` checks the site against them
