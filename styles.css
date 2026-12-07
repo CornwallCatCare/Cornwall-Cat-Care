@@ -200,3 +200,15 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 .friends figcaption{font:600 22px "Josefin Sans",sans-serif;color:var(--sage);margin-top:12px}
 @media (max-width:760px){.ha{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ha img{max-width:220px}.ha p{margin-inline:auto}}
 .meet-cats .cats figure{background:var(--bg)}
+
+/* terms & privacy page */
+.ph-terms{background:var(--sage);color:var(--on-deep)}
+.legal{background:var(--paper)}
+.legal-in{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.legal-toc{position:sticky;top:90px;display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+.legal-toc a{font-weight:700;font-size:15px;text-decoration:none;padding:4px 0}
+.legal article{max-width:34em}
+.legal h2{margin-top:1.4em;scroll-margin-top:90px}.legal article>h2:first-of-type{margin-top:.3em}
+.legal h3{margin:1.4em 0 .4em;scroll-margin-top:90px}
+.legal ul{padding-left:1.2em}.legal li{margin:6px 0}
+@media (max-width:760px){.legal-in{grid-template-columns:minmax(0,1fr)}.legal-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px}}
