@@ -1,10 +1,9 @@
 # Cornwall Cat Care website
 
-Static site (no build step) with a booking enquiry form, live price estimate and availability calendar.
+Static site (no build step) with a booking enquiry form, and live price estimate.
 
 ## Files
 - `index.html` with four pages (Home, Prices, About, Book) switched by the menu, `styles.css`, `app.js` – the site
-- `availability.json` – **edit this to update the calendar** (list each day of a month as available, limited or full)
 - `config.js` – the Web3Forms access key that emails booking requests to Allana
 - `img/` – logo and photos
 - `BRAND.md`, `brand/` – brand guidelines; `node scripts/brand-check.mjs` checks the site against them
