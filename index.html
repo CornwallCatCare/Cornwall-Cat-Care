@@ -7,7 +7,7 @@
 <meta name="description" content="Friendly, insured cat sitting visits in your cat's own home. Based in St Newlyn East, covering Newquay, Crantock, Cubert, Holywell, Quintrell Downs, Goonhavern, Mitchell and Perranporth.">
 <link rel="icon" href="img/cats-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -171,39 +171,15 @@
       <div class="done" id="done" hidden>
         <h3 id="doneTitle">Thank you!</h3>
         <p id="doneMsg">Your enquiry has been sent. I'll be in touch soon to confirm availability.</p>
-        <p class="demo-note" id="demoDone" hidden>Demo: this request has gone to <a href="#allana">Allana's bookings page</a>. <button type="button" class="linkbtn" id="again">Send another</button></p>
         <div id="fallback" hidden>
           <p>Please send it by email or Facebook instead. Here it is, ready to copy:</p>
           <pre id="fbText"></pre>
           <div class="cta"><button type="button" class="btn" id="copy">Copy enquiry</button><a class="btn ghost" id="mail" href="#">Open in email</a></div>
-          <p class="small">Email: cornwallcatcare@hotmail.com</p>
+          <p class="small">Email: hello@cornwallcatcare.co.uk</p>
         </div>
       </div>
     </div>
   </section>
-</div>
-<div class="view" id="v-allana" data-view="allana" hidden>
-<section class="phead ph-admin"><div class="wrap ph-in"><div><h1>Allana's bookings</h1><p>Only Allana sees this page once it's live, after signing in. This is a demo: changes stay in this browser only.</p></div><button type="button" class="btn ghost light" id="aReset">Reset demo</button></div></section>
-<section class="band adm-band"><div class="wrap">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="new" aria-selected="true">New requests<span id="aNew">0</span></button>
-    <button class="tab" role="tab" data-tab="accepted" aria-selected="false">Booked</button>
-    <button class="tab" role="tab" data-tab="other" aria-selected="false">Declined &amp; past</button>
-    <button class="tab" role="tab" data-tab="cal" aria-selected="false">Edit calendar</button>
-  </div>
-  <div id="aList"></div>
-  <div id="aCalPane" hidden>
-    <p class="note">Choose a status, then tap days to set them. The public calendar on the Book page updates straight away.</p>
-    <div class="paint" id="aPaint">
-      <button type="button" class="available" data-s="available" aria-pressed="true">Available</button>
-      <button type="button" class="limited" data-s="limited" aria-pressed="false">Limited</button>
-      <button type="button" class="full" data-s="full" aria-pressed="false">Full</button>
-      <button type="button" class="clear" data-s="clear" aria-pressed="false">Clear</button>
-    </div>
-    <div class="cal-head"><button type="button" class="nav-btn" id="aPrev" aria-label="Previous month">‹</button><h3 id="aCalTitle"></h3><button type="button" class="nav-btn" id="aNext" aria-label="Next month">›</button></div>
-    <div class="cal" id="aCal"></div>
-  </div>
-</div></section>
 </div>
 </main>
 <footer class="band foot">
@@ -211,16 +187,13 @@
     <div><img src="img/cats-mark.webp" alt="" width="120" height="66"><p class="fname">Cornwall Cat Care</p><p class="small">Fully insured · Enhanced DBS checked · Experienced with cats and their individual needs</p></div>
     <div>
       <h3>Get in touch</h3>
-      <p>Email: <a href="mailto:cornwallcatcare@hotmail.com">cornwallcatcare@hotmail.com</a></p>
+      <p>Email: <a href="mailto:hello@cornwallcatcare.co.uk">hello@cornwallcatcare.co.uk</a></p>
       <p>Facebook: <a href="https://www.facebook.com/search/top?q=Cornwall%20Cat%20Care">Cornwall Cat Care</a></p>
       <p>Instagram: <a href="https://www.instagram.com/cornwallcatcare/">@cornwallcatcare</a></p>
-      <p class="small"><a href="#allana">Allana's login</a></p>
     </div>
   </div>
 </footer>
 <script src="config.js"></script>
-<script src="demo-store.js"></script>
 <script src="app.js"></script>
-<script src="demo-admin.js"></script>
 </body>
 </html>

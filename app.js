@@ -1,6 +1,6 @@
 {
   // Simple page switcher: each "page" is a .view shown by the URL hash (#home, #prices, #about, #book)
-  const TITLES = { allana: "Allana's bookings | Cornwall Cat Care", home: 'Cornwall Cat Care', prices: 'Prices | Cornwall Cat Care', about: 'About | Cornwall Cat Care', book: 'Book | Cornwall Cat Care' };
+  const TITLES = { home: 'Cornwall Cat Care', prices: 'Prices | Cornwall Cat Care', about: 'About | Cornwall Cat Care', book: 'Book | Cornwall Cat Care' };
   const show = () => {
     const name = (location.hash || '#home').slice(1);
     const key = TITLES[name] ? name : 'home';
@@ -17,7 +17,7 @@
 if (document.getElementById("form")) {
   const PRICES = { single: { label: 'Single visit', day: 15, visits: 1 }, two: { label: 'Two separate visits', day: 27, visits: 2 }, extended: { label: 'Extended visit', day: 22, visits: 1 } };
   const EXTRA_CAT = { 1: 0, 2: 0, 3: 3, 4: 6, 5: 9 }; // per visit, on top of the day price
-  const EMAIL = 'cornwallcatcare@hotmail.com';
+  const EMAIL = 'hello@cornwallcatcare.co.uk';
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const $ = (s) => document.querySelector(s);
   const form = $('#form');
@@ -104,33 +104,14 @@ if (document.getElementById("form")) {
   F.start.min = F.end.min = iso(today);
 
   const CFG = window.CCC_CONFIG || {};
-  const SB = CFG.supabaseUrl && CFG.supabaseAnonKey;
-  const sbHeaders = SB ? { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${CFG.supabaseAnonKey}`, 'Content-Type': 'application/json' } : {};
   async function loadAvailability() {
-    if (SB) {
-      try {
-        const from = iso(new Date(today.getFullYear(), today.getMonth(), 1));
-        const r = await fetch(`${CFG.supabaseUrl}/rest/v1/ccc_day_status?select=day,status&day=gte.${from}&order=day`, { headers: sbHeaders });
-        if (r.ok) {
-          const rows = await r.json(); const months = {};
-          for (const { day, status } of rows) {
-            const [y, m, d] = day.split('-'); const k = `${y}-${m}`;
-            months[k] = months[k] || { available: [], limited: [], full: [] };
-            if (months[k][status]) months[k][status].push(Number(d));
-          }
-          avail = { months }; $('#updated').textContent = 'Live calendar.'; return;
-        }
-      } catch (e) { /* fall back to the file below */ }
-    }
     try {
       const j = await (await fetch('availability.json', { cache: 'no-store' })).json();
       if (j && j.months) avail = j;
-      if (window.CCCDemo && CCCDemo.on) avail = CCCDemo.applyDays(avail);
       if (j && j.updated) $('#updated').textContent = `Last updated ${nice(j.updated)}.`;
     } catch (e) { /* no calendar data: every day shows as "just ask" */ }
   }
   loadAvailability().finally(update);
-  window.addEventListener('ccc-demo-days', () => loadAvailability().finally(update));
 
   function summary(data) {
     return [
@@ -160,30 +141,23 @@ if (document.getElementById("form")) {
     data.estimate = q.total == null ? 'To be quoted' : `£${q.total} (${q.detail})`;
     const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
     let sent = false;
-    const demo = window.CCCDemo && CCCDemo.on;
-    if (demo) {
-      CCCDemo.add({ name: data.name, email: data.email, phone: data.phone || '', postcode: data.postcode, service: data.service,
-        start_date: data.start, end_date: data.end, cats: data.cats, cat_names: data.catNames || '', notes: data.notes || '', meet: data.meet, estimate: data.estimate });
-      window.dispatchEvent(new Event('ccc-demo-bookings'));
-      form.hidden = true; $('#done').hidden = false; $('#demoDone').hidden = false;
-      $('#doneMsg').textContent = "Your enquiry has been sent. I'll be in touch soon to confirm availability.";
-      btn.disabled = false; btn.textContent = 'Send enquiry';
-      $('#done').scrollIntoView({ block: 'center' });
-      return;
-    }
-    if (SB) {
+    if (CFG.web3formsKey) {
       try {
-        const row = { name: data.name, email: data.email, phone: data.phone || null, postcode: data.postcode, service: data.service,
-          start_date: data.start, end_date: data.end, cats: data.cats, cat_names: data.catNames || null, notes: data.notes || null,
-          meet: data.meet, estimate: data.estimate };
-        const r = await fetch(`${CFG.supabaseUrl}/rest/v1/ccc_bookings`, { method: 'POST', headers: { ...sbHeaders, Prefer: 'return=minimal' }, body: JSON.stringify(row) });
-        sent = r.ok;
+        const body = {
+          access_key: CFG.web3formsKey,
+          subject: `Booking request: ${data.name}, ${nice(data.start)} to ${nice(data.end)}`,
+          from_name: 'Cornwall Cat Care website',
+          replyto: data.email,
+          Name: data.name, Email: data.email, Phone: data.phone || '-', Postcode: data.postcode,
+          Service: PRICES[data.service].label, 'First visit': nice(data.start), 'Last visit': nice(data.end),
+          Cats: data.cats + (data.catNames ? ` (${data.catNames})` : ''), 'Meet & greet': data.meet ? 'Yes please' : 'No',
+          Estimate: data.estimate, Notes: data.notes || '-',
+        };
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+        sent = r.ok && (await r.json()).success === true;
       } catch (e) { sent = false; }
     }
-    try { // email Allana a copy (works once the site is on Vercel with Resend set up)
-      const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      sent = sent || r.ok;
-    } catch (e) { /* email is a bonus when the booking was saved */ }
+    btn.disabled = false; btn.textContent = 'Send enquiry';
     form.hidden = true; $('#done').hidden = false;
     if (!sent) {
       const text = summary(data);
