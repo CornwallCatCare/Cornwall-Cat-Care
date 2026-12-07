@@ -199,3 +199,11 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 .legal h3{margin:1.4em 0 .4em;scroll-margin-top:90px}
 .legal ul{padding-left:1.2em}.legal li{margin:6px 0}
 @media (max-width:760px){.legal-in{grid-template-columns:minmax(0,1fr)}.legal-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px}}
+
+/* First-visit welcome: the logo cats come to life (intro.js). Any tap, scroll or key skips it; off for reduced motion. */
+.cat-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .5s ease}
+.cat-intro.ci-out{opacity:0;pointer-events:none}
+.ci-video{width:min(640px,92vw,95vh);height:auto;-webkit-mask-image:radial-gradient(closest-side,black 82%,transparent);mask-image:radial-gradient(closest-side,black 82%,transparent)}
+.ci-skip{position:absolute;right:max(16px,4vw);bottom:max(16px,4vh);min-height:44px;padding:8px 20px;border-radius:var(--r-pill);border:1.5px solid var(--line);
+  background:transparent;color:var(--muted);font:600 15px "Nunito Sans",sans-serif;cursor:pointer}
+@media (prefers-color-scheme:dark){.ci-video{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-lg);width:min(560px,86vw,85vh)}}
