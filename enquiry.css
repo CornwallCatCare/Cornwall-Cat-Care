@@ -1,6 +1,5 @@
-/* Enquiry 2: the step-by-step "plan your cat's stay" enquiry (hidden trial page, enquiry2.html).
+/* Booking enquiry on the Book page: the step-by-step form with treat jar and badges (enquiry.js).
    Brand rules: BRAND.md. Tokens only; radii use --r-*. */
-.q-head p{color:inherit}
 .q-band{background:var(--blush)}
 .q-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 
@@ -75,3 +74,4 @@
   .q-svc{grid-template-columns:minmax(0,1fr)}
   .q-toast{position:fixed;top:auto;bottom:16px;right:16px;left:16px;text-align:center}
 }
+.q-consent{align-items:flex-start;font-weight:600;line-height:1.5}.q-consent input{flex:none;margin-top:2px}
