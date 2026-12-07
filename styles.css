@@ -200,29 +200,16 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 .legal ul{padding-left:1.2em}.legal li{margin:6px 0}
 @media (max-width:760px){.legal-in{grid-template-columns:minmax(0,1fr)}.legal-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px}}
 
-/* First-visit welcome: Loki chases a ball of wool (intro.js). Never blocks the page; off for reduced motion. */
-.cat-intro{position:fixed;left:0;right:0;bottom:0;height:96px;z-index:50;pointer-events:none;overflow:hidden}
-.cat-intro svg{display:block;width:100%;height:auto;overflow:visible}
-.ci-ball,.ci-cat{position:absolute;bottom:8px;left:0;will-change:transform}
-.ci-ball{width:30px;animation:ci-ball 7s cubic-bezier(.4,0,.6,1) forwards}
-.ci-spin{animation:ci-spin 7s cubic-bezier(.4,0,.6,1) forwards}
-.ci-cat{width:120px;animation:ci-cat 7s cubic-bezier(.4,0,.6,1) forwards}
-.ci-hop{animation:ci-hop 7s ease-in-out forwards}
+/* First-visit welcome: Zeus and Loki chase a ball of wool (intro.js). Never blocks the page; off for reduced motion. */
+.cat-intro{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.ci-cat,.ci-ball{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.ci-body{position:absolute;inset:0;transform-origin:50% 92%}
+.ci-art{position:absolute;max-width:none;display:block}
+.ci-armclip{position:absolute;left:0;right:0;top:0;overflow:hidden}
+.ci-paw{transform-origin:45px 123px}.ci-arm{transform-origin:45px 90px}
+.ci-ball{width:88px;height:88px}
+.ci-ball svg{display:block;width:88px;height:88px;overflow:visible}
 .cat-intro .wool{fill:var(--pink)}
-.cat-intro .strand{fill:none;stroke:color-mix(in srgb,var(--on-pink) 35%,transparent);stroke-width:1.4;stroke-linecap:round}
-.cat-intro .fur{fill:var(--ink)}
-.cat-intro .eye{fill:var(--bg)}
-.cat-intro .nose{fill:var(--pink)}
-.cat-intro .tail,.cat-intro .leg{fill:none;stroke:var(--ink);stroke-linecap:round}
-.cat-intro .tail{stroke-width:6;transform-origin:28px 38px;animation:ci-tail .8s ease-in-out infinite alternate}
-.cat-intro .leg{stroke-width:7;transform-box:fill-box;transform-origin:50% 0}
-.cat-intro .leg.a{animation:ci-step .36s ease-in-out infinite alternate}
-.cat-intro .leg.b{animation:ci-step .36s ease-in-out infinite alternate-reverse}
-@keyframes ci-step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-@keyframes ci-tail{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
-/* The ball rolls in and stops; Loki catches up, pounces and bats it away, then trots off after it. */
-@keyframes ci-ball{0%{transform:translateX(-40px)}38%,56%{transform:translateX(58vw)}100%{transform:translateX(calc(100vw + 260px))}}
-@keyframes ci-spin{0%{transform:rotate(0)}38%,56%{transform:rotate(900deg)}100%{transform:rotate(2200deg)}}
-@keyframes ci-cat{0%{transform:translateX(-140px)}42%{transform:translateX(calc(58vw - 190px))}52%,58%{transform:translateX(calc(58vw - 100px))}100%{transform:translateX(calc(100vw + 40px))}}
-@keyframes ci-hop{0%,44%{transform:translateY(0)}48%{transform:translateY(-26px) rotate(-6deg)}52%,100%{transform:translateY(0)}}
-@media (max-width:600px){.ci-cat{width:90px}.ci-ball{width:24px}.cat-intro{height:80px}}
+.cat-intro .strand{fill:none;stroke:color-mix(in srgb,var(--pink) 70%,var(--ink));stroke-width:2.4;stroke-linecap:round;opacity:.55}
+.cat-intro .thread{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round}
+.cat-intro .shine{fill:none;stroke:var(--logo-ground);stroke-width:4;stroke-linecap:round;opacity:.6}

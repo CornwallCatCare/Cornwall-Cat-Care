@@ -6,7 +6,7 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 - `index.html` with four pages (Home, Prices, About, Book) switched by the menu, `styles.css`, `app.js` – the site
 - `enquiry.js`, `enquiry.css` – the Book page form: eight short steps with a treat jar, badges, a live estimate and a required consent tick box
 - `enquiry2.html` – redirects to the Book page (it was the trial page for the step-by-step form)
-- `intro.js` – first-visit animation: Loki chases a ball of wool along the bottom of the screen (once per visitor, skipped for reduced motion; add `?cat` to the URL to replay)
+- `intro.js` – first-visit animation: Zeus and Loki jump out of the header logo, Zeus bats a ball of wool and they chase it off screen (once per visitor, skipped for reduced motion; add `?cat` to the URL to replay). Artwork `img/intro-*.webp` is cut from the full-size logo
 - `terms.html` – terms of service and privacy notice (UK GDPR, consent to calls/texts/emails), linked from the footer. Anchors: #privacy, #contact-consent, #your-rights, #terms
 - `config.js` – the Web3Forms access key that emails booking requests to Allana
 - `img/` – logo and photos
