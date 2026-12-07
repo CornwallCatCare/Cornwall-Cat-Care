@@ -6,6 +6,7 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 - `index.html` with four pages (Home, Prices, About, Book) switched by the menu, `styles.css`, `app.js` – the site
 - `enquiry.js`, `enquiry.css` – the Book page form: eight short steps with a treat jar, badges, a live estimate and a required consent tick box
 - `enquiry2.html` – redirects to the Book page (it was the trial page for the step-by-step form)
+- `terms.html` – terms of service and privacy notice (UK GDPR, consent to calls/texts/emails), linked from the footer. Anchors: #privacy, #contact-consent, #your-rights, #terms
 - `config.js` – the Web3Forms access key that emails booking requests to Allana
 - `img/` – logo and photos
 - `BRAND.md`, `brand/` – brand guidelines; `node scripts/brand-check.mjs` checks the site against them
