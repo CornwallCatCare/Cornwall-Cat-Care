@@ -1,5 +1,5 @@
-// Enquiry 2: a step-by-step, game-style version of the booking enquiry (enquiry2.html, hidden trial page).
-// Sends through Web3Forms exactly like the Book page (app.js); prices must match app.js and README.md.
+// Booking enquiry on the Book page: eight short steps with a treat jar and badges.
+// Sends through Web3Forms (key in config.js). Prices must match the Prices page and README.md.
 {
   const PRICES = { single: { label: 'Single visit', day: 15, visits: 1 }, two: { label: 'Two separate visits', day: 27, visits: 2 }, extended: { label: 'Extended visit', day: 22, visits: 1 } };
   const EXTRA_CAT = { 1: 0, 2: 0, 3: 3, 4: 6, 5: 9 }; // per visit, on top of the day price
@@ -69,6 +69,7 @@
         return F.end.value < F.start.value ? 'Your last visit is before the first one.' : '';
       case 5: return F.postcode.value.trim() ? '' : 'Please add your postcode.';
       case 6: return email.test(F.email.value.trim()) ? '' : 'Please check your email address.';
+      case 8: return F.consent.checked ? '' : 'Please tick the box to agree to be contacted and to the terms & privacy.';
       default: return '';
     }
   }
@@ -134,7 +135,7 @@
     }
   }
 
-  function go(n) {
+  function go(n, scroll = true) {
     step = n;
     steps.forEach((s, i) => { s.hidden = i !== n - 1; });
     $('#back').hidden = n === 1;
@@ -145,13 +146,14 @@
     hud();
     const first = steps[n - 1].querySelector('input:not([type=radio]):not([type=checkbox]),textarea,input:checked') || steps[n - 1].querySelector('input');
     if (first && n > 1) first.focus({ preventScroll: true });
-    if (window.innerWidth < 860) form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (scroll && window.innerWidth < 860) form.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
   // Choosing a cat count or visit moves straight on, like picking a card in a game.
   form.addEventListener('change', (e) => {
     if (e.target.type === 'radio' && step === 3) setTimeout(() => form.requestSubmit(), 250);
     if (step === 4) daysNote();
+    if (!valid(step)) $('#err').hidden = true;
     hud();
   });
   form.addEventListener('input', () => { if (step === 4) daysNote(); });
@@ -163,7 +165,7 @@
       `Name: ${data.name}`, `Email: ${data.email}`, data.phone ? `Phone: ${data.phone}` : '', `Postcode: ${data.postcode}`,
       `Service: ${PRICES[data.service].label}`, `Dates: ${nice(data.start)} to ${nice(data.end)}`,
       `Cats: ${data.cats}${data.catNames ? ` (${data.catNames})` : ''}`, `Meet & greet: ${data.meet ? 'Yes please' : 'No'}`,
-      `Estimate: ${data.estimate}`, data.notes ? `\nNotes: ${data.notes}` : '',
+      `Estimate: ${data.estimate}`, `Consent: ${data.consentText}`, data.notes ? `\nNotes: ${data.notes}` : '',
     ].filter((l) => l !== '').join('\n');
   }
 
@@ -178,6 +180,8 @@
     if (data.website) { form.hidden = true; $('#done').hidden = false; return; } // bot trap
     delete data.website;
     data.meet = F.meet.checked;
+    data.consentText = `Agreed to be contacted by email, phone or text about this enquiry, and to the terms & privacy, ${new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' })}`;
+    delete data.consent;
     const q = quote();
     data.estimate = q.total == null ? 'To be quoted' : `£${q.total} (${q.detail})`;
     const btn = $('#next'); btn.disabled = true; btn.textContent = 'Sending…';
@@ -193,7 +197,7 @@
           Name: data.name, Email: data.email, Phone: data.phone || '-', Postcode: data.postcode,
           Service: PRICES[data.service].label, 'First visit': nice(data.start), 'Last visit': nice(data.end),
           Cats: data.cats + (data.catNames ? ` (${data.catNames})` : ''), 'Meet & greet': data.meet ? 'Yes please' : 'No',
-          Estimate: data.estimate, Notes: data.notes || '-', 'Sent from': 'Enquiry 2 (step-by-step page)',
+          Estimate: data.estimate, Notes: data.notes || '-', Consent: data.consentText,
         };
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
         sent = r.ok && (await r.json()).success === true;
@@ -217,5 +221,5 @@
     $('#done').scrollIntoView({ block: 'center' });
   });
 
-  go(1);
+  go(1, false);
 }
