@@ -27,4 +27,5 @@ Per day: single visit £15, two visits £27, extended visit £22. Up to 2 cats i
 1. In Allana's Google account, make a sheet with headings in row 1: `Date`, `Until`, `Status`.
 2. One row per day or run of days, for example `10/12/2026`, `14/12/2026`, `Full`. `Until` can be left empty for a single day. Status is `Free`, `Limited` or `Full` (a dropdown on that column stops typos). Days not in the sheet show as Free.
 3. Share, General access: "Anyone with the link", Viewer. Copy the link.
-4. Check it at `availability.html?sheet=<the link>`, then paste the link into `config.js` as `availabilitySheet`.
+4. To switch the calendar off, type `Stop` in any cell of row 1 (for example the top right corner). The page then hides the calendar and asks people to get in touch. Delete the word to bring it back. The same message shows if the sheet can't be loaded. Preview it at `availability.html#stop`.
+5. Check it at `availability.html?sheet=<the link>`, then paste the link into `config.js` as `availabilitySheet`.

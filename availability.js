@@ -6,6 +6,10 @@
 // Link it by pasting the sheet's share link into config.js as availabilitySheet. The sheet must be
 // shared as "Anyone with the link can view". Until then the page shows sample dates.
 // For testing, add ?sheet=<share link> to the page URL to try a sheet without changing config.js.
+//
+// Off switch: type Stop (or Off, Hide, Pause) in any cell of row 1 of the sheet, e.g. the top right corner.
+// The calendar is then hidden and the page asks people to get in touch instead. Delete the word to
+// bring it back. The same message shows if the sheet can't be loaded. Add #stop to the URL to preview it.
 {
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const MONTHS_AHEAD = 12; // how far forward the arrows go
@@ -71,6 +75,9 @@
     if (/free|avail|open|yes/.test(s)) return 'free';
     return null;
   }
+
+  const STOP = /^(stop|stopped|off|hide|hidden|pause|paused)$/i;
+  const isStopped = (rows) => rows.length > 0 && rows[0].some((c) => STOP.test(c));
 
   function readRows(rows) {
     const out = {};
@@ -160,9 +167,18 @@
   // ---------- start ----------
   const override = new URLSearchParams(location.search).get('sheet');
   const url = csvUrl(override || (window.CCC_CONFIG || {}).availabilitySheet);
-  const msg = $('av-msg');
+  const stop = () => {
+    $('av-live').hidden = true;
+    $('av-off').hidden = false;
+    $('av-sample').hidden = true;
+    document.body.classList.add('stopped');
+    $('av-month').textContent = 'Cat sitting';
+    $('av-year').textContent = '';
+    document.title = 'Availability | Cornwall Cat Care';
+  };
   draw();
-  if (!url) {
+  if (location.hash === '#stop') stop();
+  else if (!url) {
     days = sample();
     $('av-sample').hidden = false;
     draw();
@@ -172,13 +188,12 @@
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then((text) => {
         if (/^\s*</.test(text)) throw new Error('not shared'); // Google sends a sign-in page when the sheet isn't public
-        days = readRows(parseCsv(text));
+        const rows = parseCsv(text);
+        if (isStopped(rows)) return stop();
+        days = readRows(rows);
         draw();
       })
-      .catch(() => {
-        msg.hidden = false;
-        msg.textContent = "Sorry, the calendar couldn't load just now. Send me your dates and I'll let you know if I'm free.";
-      })
+      .catch(stop)
       .finally(() => table.classList.remove('loading'));
   }
 }
