@@ -157,6 +157,7 @@ main>section:first-child:not(.hero) h1{font-size:clamp(34px,4.6vw,48px)}
 #v-home .cta{margin:22px 0 14px}
 #v-home .trust{margin-top:18px}
 .hl{margin:0;font-weight:700}.hl a{text-decoration:none}
+.ph-link{margin:16px 0 0!important;font-weight:700}.ph-link a{color:inherit;text-underline-offset:4px}
 @media (max-width:760px){
   #v-home .hero{min-height:0;grid-template-columns:minmax(0,1fr)}
   #v-home .hero-pic{max-width:190px}
@@ -207,3 +208,6 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 .ci-skip{position:absolute;right:max(16px,4vw);bottom:max(16px,4vh);min-height:44px;padding:8px 20px;border-radius:var(--r-pill);border:1.5px solid var(--line);
   background:transparent;color:var(--muted);font:600 15px "Nunito Sans",sans-serif;cursor:pointer}
 @media (prefers-color-scheme:dark){.ci-video{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-lg);width:min(560px,86vw,85vh)}}
+/* phones: the logo is the Home link, so the menu drops "Home" to fit on one line */
+@media (max-width:520px){.nav a[href$="#home"]{display:none}.nav{gap:2px 12px}.nav a{font-size:14px}.nav a.btn{padding:8px 14px}}
+@media (max-width:360px){.top{padding-inline:12px;gap:8px}.nav{gap:2px 8px;flex-wrap:nowrap}.nav a{font-size:13px}.nav a.btn{padding:8px 12px}.brand img{width:36px}}
