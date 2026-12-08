@@ -36,7 +36,7 @@
     const id = (link.match(/\/spreadsheets\/d\/([\w-]+)/) || [])[1] || (/^[\w-]{30,}$/.test(link) ? link : '');
     if (!id) return /^https?:/.test(link) ? link : ''; // assume it's already a CSV link
     const gid = (link.match(/[#&?]gid=(\d+)/) || [])[1];
-    return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv${gid ? '&gid=' + gid : ''}`;
+    return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1${gid ? '&gid=' + gid : ''}`;
   }
 
   function parseCsv(text) {
