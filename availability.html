@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability | Cornwall Cat Care</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Which days Allana is free, limited or full for cat sitting visits.">
+<link rel="icon" href="img/cats-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="availability.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#home"><img src="img/cats-mark.webp" alt="" width="54" height="29"><span>Cornwall Cat Care</span></a>
+  <nav class="nav"><a href="index.html#home">Home</a><a href="index.html#prices">Prices</a><a href="index.html#about">About</a><a class="btn sm" href="index.html#book">Book</a></nav>
+</header>
+<main>
+<section class="band avail" aria-labelledby="av-title">
+  <div class="wrap">
+    <p class="av-sample" id="av-sample" hidden>Preview with sample dates. This calendar isn't linked to the Google Sheet yet.</p>
+
+    <div class="av-head">
+      <h1 id="av-title"><span id="av-month">December</span> availability</h1>
+      <div class="av-logo"><img src="img/logo.webp" alt="Cornwall Cat Care logo" width="200" height="200"></div>
+      <p class="av-year" id="av-year">2026</p>
+    </div>
+
+    <div id="av-live">
+    <div class="av-bar">
+      <button class="av-arrow" id="av-prev" type="button" aria-label="Previous month">‹</button>
+      <p class="av-now" id="av-now" aria-live="polite">December 2026</p>
+      <button class="av-arrow" id="av-next" type="button" aria-label="Next month">›</button>
+    </div>
+
+    <table class="av-cal" aria-labelledby="av-now">
+      <thead>
+        <tr>
+          <th scope="col"><abbr title="Monday">Mon</abbr><b>Monday</b></th>
+          <th scope="col"><abbr title="Tuesday">Tue</abbr><b>Tuesday</b></th>
+          <th scope="col"><abbr title="Wednesday">Wed</abbr><b>Wednesday</b></th>
+          <th scope="col"><abbr title="Thursday">Thu</abbr><b>Thursday</b></th>
+          <th scope="col"><abbr title="Friday">Fri</abbr><b>Friday</b></th>
+          <th scope="col"><abbr title="Saturday">Sat</abbr><b>Saturday</b></th>
+          <th scope="col"><abbr title="Sunday">Sun</abbr><b>Sunday</b></th>
+        </tr>
+      </thead>
+      <tbody id="av-grid"></tbody>
+    </table>
+
+
+    <ul class="av-key" aria-label="Key">
+      <li><i class="k-free"></i>Free</li>
+      <li><i class="k-limited"></i>Limited: a few visits left</li>
+      <li><i class="k-full"></i>Full</li>
+    </ul>
+    </div>
+
+    <div class="av-off" id="av-off" hidden>
+      <h2>Please get in touch for availability</h2>
+      <p>Send me your dates and I'll let you know if I'm free.</p>
+      <a class="btn" href="index.html#book">Send an enquiry</a>
+      <p class="small">Or email <a href="mailto:hello@cornwallcatcare.co.uk">hello@cornwallcatcare.co.uk</a></p>
+    </div>
+
+    <div class="av-cta">
+      <p>Spotted a free day? Send me your dates and I'll confirm.</p>
+      <a class="btn" href="index.html#book">Send an enquiry</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band foot">
+  <div class="wrap foot-grid">
+    <div><img src="img/cats-mark.webp" alt="" width="120" height="66"><p class="fname">Cornwall Cat Care</p><p class="small">Fully insured · Enhanced DBS checked · Experienced with cats and their individual needs</p></div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>Email: <a href="mailto:hello@cornwallcatcare.co.uk">hello@cornwallcatcare.co.uk</a></p>
+      <p>Facebook: <a href="https://www.facebook.com/search/top?q=Cornwall%20Cat%20Care">Cornwall Cat Care</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/cornwallcatcare/">@cornwallcatcare</a></p>
+      <p class="small"><a href="terms.html">Terms &amp; privacy</a></p>
+    </div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="availability.js"></script>
+</body>
+</html>

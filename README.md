@@ -8,7 +8,8 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 - `enquiry2.html` – redirects to the Book page (it was the trial page for the step-by-step form)
 - `intro.js`, `video/intro-cats.mp4` – first-visit welcome: the logo cats come to life (about 6.5s, any tap/scroll/key skips; once per visitor, skipped for reduced motion; add `?cat` to the URL to replay)
 - `terms.html` – terms of service and privacy notice (UK GDPR, consent to calls/texts/emails), linked from the footer. Anchors: #privacy, #contact-consent, #your-rights, #terms
-- `config.js` – the Web3Forms access key that emails booking requests to Allana
+- `availability.html`, `availability.css`, `availability.js` – hidden availability calendar (not in the menu, noindex). Reads Allana's Google Sheet; shows sample dates until `availabilitySheet` is set in `config.js`. Add `?sheet=<share link>` to try a sheet first
+- `config.js` – the Web3Forms access key that emails booking requests to Allana, and the availability Google Sheet link
 - `img/` – logo and photos
 - `BRAND.md`, `brand/` – brand guidelines; `node scripts/brand-check.mjs` checks the site against them
 
@@ -21,3 +22,10 @@ Free plan: 250 requests a month. If the key is missing or Web3Forms is down, the
 
 ## Pricing rules used for the estimate
 Per day: single visit £15, two visits £27, extended visit £22. Up to 2 cats included; 3/4/5 cats add £3/£6/£9 per visit. Travel beyond 6 miles of St Newlyn East (55p/mile) is not estimated.
+
+## Availability calendar (Google Sheet)
+1. In Allana's Google account, make a sheet with headings in row 1: `Date`, `Until`, `Status`.
+2. One row per day or run of days, for example `10/12/2026`, `14/12/2026`, `Full`. `Until` can be left empty for a single day. Status is `Free`, `Limited` or `Full` (a dropdown on that column stops typos). Days not in the sheet show as Free.
+3. Share, General access: "Anyone with the link", Viewer. Copy the link.
+4. To switch the calendar off, type `Stop` in any cell of row 1 (for example the top right corner). The page then hides the calendar and asks people to get in touch. Delete the word to bring it back. The same message shows if the sheet can't be loaded. Preview it at `availability.html#stop`.
+5. Check it at `availability.html?sheet=<the link>`, then paste the link into `config.js` as `availabilitySheet`.
