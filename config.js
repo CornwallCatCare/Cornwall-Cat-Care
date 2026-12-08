@@ -7,5 +7,5 @@
 // show sample dates on availability.html.
 window.CCC_CONFIG = {
   web3formsKey: '7118b210-c055-4760-940f-cd004c3fdecd',
-  availabilitySheet: ''
+  availabilitySheet: 'https://docs.google.com/spreadsheets/d/1nkDUuq3INEDDHolmiQ1VgShsg2pAY1FrIp8VHRVHp38/edit'
 };
