@@ -7,6 +7,8 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 - `enquiry.js`, `enquiry.css` – the Book page form: eight short steps with a treat jar, badges, a live estimate and a required consent tick box
 - `enquiry2.html` – redirects to the Book page (it was the trial page for the step-by-step form)
 - `intro.js`, `video/intro-cats.mp4` – first-visit welcome: the logo cats come to life (about 6.5s, any tap/scroll/key skips; once per visitor, skipped for reduced motion; add `?cat` to the URL to replay)
+- `home2.html` – hidden preview copy of the Home page with the reviews banner (noindex, not linked). To put the banner on the real Home page, copy its `reviews` section and the `reviews.js` script tag into `index.html`, then delete `home2.html`
+- `reviews.js` – the scrolling "What owners say" banner on Home (pauses on hover or tap, still for reduced motion). Reads a `Reviews` tab in the availability Google Sheet (see below); hidden while there are none. Add `?sample-reviews` to the URL to preview it with sample text
 - `terms.html` – terms of service and privacy notice (UK GDPR, consent to calls/texts/emails), linked from the footer. Anchors: #privacy, #contact-consent, #your-rights, #terms
 - `availability.html`, `availability.css`, `availability.js` – availability calendar (in the menu and footer, linked from Home and Book). Reads Allana's Google Sheet; shows sample dates until `availabilitySheet` is set in `config.js`. Add `?sheet=<share link>` to try a sheet first
 - `config.js` – the Web3Forms access key that emails booking requests to Allana, and the availability Google Sheet link
@@ -29,3 +31,9 @@ Per day: single visit £15, two visits £27, extended visit £22. Up to 2 cats i
 3. Share, General access: "Anyone with the link", Viewer. Copy the link.
 4. To switch the calendar off, type `Stop` in any cell of row 1 (for example the top right corner). The page then hides the calendar and asks people to get in touch. Delete the word to bring it back. The same message shows if the sheet can't be loaded. Preview it at `availability.html#stop`.
 5. Check it at `availability.html?sheet=<the link>`, then paste the link into `config.js` as `availabilitySheet`.
+
+## Reviews banner (same Google Sheet)
+1. In the availability sheet, add a tab named exactly `Reviews`.
+2. Row 1 headings: `Stars`, `Review`, `Name`, `Area`, `Platform`, `Link`.
+3. One row per review: stars 1 to 5, the words they wrote, their name as they're happy to be shown (`Sarah`), their village or town (`Newquay`, optional), where it was posted (`Facebook`, `Google`) and the link to the review. Platform can be left empty when there's a Facebook or Google link: the site works it out. Rows without a review or name are skipped; the card links to the review when there's an `https://` link.
+4. Only real reviews, with the reviewer's OK to show them. Delete a row to take a review down. With no rows, the banner is hidden.
