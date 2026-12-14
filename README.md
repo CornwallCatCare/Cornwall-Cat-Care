@@ -7,6 +7,7 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 - `enquiry.js`, `enquiry.css` – the Book page form: eight short steps with a treat jar, badges, a live estimate and a required consent tick box
 - `enquiry2.html` – redirects to the Book page (it was the trial page for the step-by-step form)
 - `intro.js`, `video/intro-cats.mp4` – first-visit welcome: the logo cats come to life (about 6.5s, any tap/scroll/key skips; once per visitor, skipped for reduced motion; add `?cat` to the URL to replay)
+- `reviews.js` – the scrolling "What owners say" banner on Home (pauses on hover or tap, still for reduced motion). Add real reviews to the `REVIEWS` list; while it's empty the banner is hidden. Add `?sample-reviews` to the URL to preview it with sample text
 - `terms.html` – terms of service and privacy notice (UK GDPR, consent to calls/texts/emails), linked from the footer. Anchors: #privacy, #contact-consent, #your-rights, #terms
 - `availability.html`, `availability.css`, `availability.js` – availability calendar (in the menu and footer, linked from Home and Book). Reads Allana's Google Sheet; shows sample dates until `availabilitySheet` is set in `config.js`. Add `?sheet=<share link>` to try a sheet first
 - `config.js` – the Web3Forms access key that emails booking requests to Allana, and the availability Google Sheet link
