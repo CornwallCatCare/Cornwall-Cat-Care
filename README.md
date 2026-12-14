@@ -33,6 +33,6 @@ Per day: single visit £15, two visits £27, extended visit £22. Up to 2 cats i
 
 ## Reviews banner (same Google Sheet)
 1. In the availability sheet, add a tab named exactly `Reviews`.
-2. Row 1 headings: `Stars`, `Review`, `Name`, `Platform`, `Link`.
-3. One row per review: stars 1 to 5, the words they wrote, their name as they're happy to be shown (for example `Sarah, Newquay`), where it was posted (`Facebook`, `Google`) and the link to the review. Rows without a review or name are skipped; the card links to the review when there's an `https://` link.
+2. Row 1 headings: `Stars`, `Review`, `Name`, `Area`, `Platform`, `Link`.
+3. One row per review: stars 1 to 5, the words they wrote, their name as they're happy to be shown (`Sarah`), their village or town (`Newquay`, optional), where it was posted (`Facebook`, `Google`) and the link to the review. Platform can be left empty when there's a Facebook or Google link: the site works it out. Rows without a review or name are skipped; the card links to the review when there's an `https://` link.
 4. Only real reviews, with the reviewer's OK to show them. Delete a row to take a review down. With no rows, the banner is hidden.

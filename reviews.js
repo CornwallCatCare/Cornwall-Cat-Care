@@ -1,20 +1,22 @@
 // Reviews banner on the Home page: real reviews scrolling slowly across the screen.
 // The reviews come from a tab called "Reviews" in the same Google Sheet as the availability
-// calendar (availabilitySheet in config.js). Row 1 headings: Stars | Review | Name | Platform | Link
+// calendar (availabilitySheet in config.js). Row 1 headings: Stars | Review | Name | Area | Platform | Link
 //   Stars    1 to 5 (empty counts as 5)
 //   Review   what they wrote (rows without a review or a name are skipped)
-//   Name     how they'd like to be named, e.g. "Sarah, Newquay"
-//   Platform where it was posted, e.g. Facebook or Google
+//   Name     the reviewer's name as they're happy to be shown, e.g. "Sarah"
+//   Area     their village or town, e.g. "Newquay" (optional; shown as "Sarah, Newquay")
+//   Platform where it was posted, e.g. Facebook or Google (optional: worked out from the link if empty)
 //   Link     the address of the review; the card then opens it in a new tab
+// The site reads the sheet every time someone opens the page, so changes show straight away.
 // No reviews (or no tab) means the banner stays hidden. Add ?sample-reviews to the address to
 // preview it with labelled sample reviews. Only use real reviews, never made-up ones.
 {
   const band = document.getElementById('reviews');
   const SAMPLES = [
-    { stars: 5, text: 'Sample review: Allana looked after our two cats for a week and sent photos every single visit. We could actually relax on holiday.', name: 'Sample owner, Newquay', platform: 'Facebook', link: '#reviews' },
-    { stars: 5, text: 'Sample review: our nervous rescue usually hides from everyone, but by the second visit she was asking Allana for fuss.', name: 'Sample owner, Crantock', platform: 'Google', link: '#reviews' },
-    { stars: 5, text: 'Sample review: reliable, friendly and clearly loves cats. The free meet and greet put our minds at rest.', name: 'Sample owner, St Newlyn East', platform: 'Facebook', link: '' },
-    { stars: 4, text: 'Sample review: brilliant with our elderly cat\'s tablets and so easy to book. We\'ll be using Cornwall Cat Care again.', name: 'Sample owner, Perranporth', platform: 'Google', link: '#reviews' },
+    { stars: 5, text: 'Sample review: Allana looked after our two cats for a week and sent photos every single visit. We could actually relax on holiday.', name: 'Sample owner', area: 'Newquay', platform: 'Facebook', link: '#reviews' },
+    { stars: 5, text: 'Sample review: our nervous rescue usually hides from everyone, but by the second visit she was asking Allana for fuss.', name: 'Sample owner', area: 'Crantock', platform: 'Google', link: '#reviews' },
+    { stars: 5, text: 'Sample review: reliable, friendly and clearly loves cats. The free meet and greet put our minds at rest.', name: 'Sample owner', area: 'St Newlyn East', platform: 'Facebook', link: '' },
+    { stars: 4, text: 'Sample review: brilliant with our elderly cat\'s tablets and so easy to book. We\'ll be using Cornwall Cat Care again.', name: 'Sample owner', area: 'Perranporth', platform: 'Google', link: '#reviews' },
   ];
 
   function csvUrl(link) {
@@ -40,13 +42,13 @@
   function readRows(rows) {
     const head = (rows[0] || []).map((h) => h.toLowerCase());
     const col = (re) => head.findIndex((h) => re.test(h));
-    const c = { stars: col(/star|rating/), text: col(/review|comment|text/), name: col(/name|who/), platform: col(/platform|site|source|where/), link: col(/link|url/) };
+    const c = { stars: col(/star|rating/), text: col(/review|comment|text/), name: col(/name|who/), area: col(/area|village|town|place|location/), platform: col(/platform|site|source|where/), link: col(/link|url/) };
     // If the Reviews tab is missing Google sends the first tab instead, which has no Review column.
     if (c.text < 0 || c.name < 0) return [];
     const get = (r, i) => (i >= 0 ? r[i] || '' : '');
     return rows.slice(1).map((r) => ({
       stars: Math.round(Math.min(5, Math.max(1, parseFloat(get(r, c.stars)) || 5))),
-      text: get(r, c.text), name: get(r, c.name), platform: get(r, c.platform), link: get(r, c.link),
+      text: get(r, c.text), name: get(r, c.name), area: get(r, c.area), platform: get(r, c.platform), link: get(r, c.link),
     })).filter((r) => r.text && r.name);
   }
 
@@ -81,7 +83,7 @@
     const foot = document.createElement('p');
     foot.className = 'rv-foot';
     const who = document.createElement('b');
-    who.textContent = r.name;
+    who.textContent = r.area ? `${r.name}, ${r.area}` : r.name;
     foot.append(who);
     const where = platformOf(r);
     if (where || safe) {
