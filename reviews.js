@@ -100,15 +100,27 @@
   function show(list) {
     if (!band || !list.length) return;
     const track = band.querySelector('.rv-track');
-    const set = () => { const ul = document.createElement('ul'); ul.className = 'rv-set'; list.forEach((r) => ul.append(card(r))); return ul; };
+    // With only a few reviews, repeat them so the strip is wider than a big screen and never shows a gap.
+    const reps = Math.max(1, Math.ceil(2000 / (360 * list.length)));
+    const set = (hidden) => {
+      const ul = document.createElement('ul');
+      ul.className = 'rv-set';
+      for (let i = 0; i < reps; i++) list.forEach((r) => {
+        const li = card(r);
+        if (hidden || i > 0) { // repeats are for looks only: hidden from screen readers and the Tab key
+          li.setAttribute('aria-hidden', 'true');
+          li.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+          li.classList.add('rv-copy');
+        }
+        ul.append(li);
+      });
+      return ul;
+    };
     // Two copies side by side; the strip slides one copy's width, then starts again, so it loops seamlessly.
-    // The copy is hidden from screen readers and can't be tabbed to.
-    const copy = set();
-    copy.setAttribute('aria-hidden', 'true');
+    const copy = set(true);
     copy.classList.add('rv-copy');
-    copy.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
-    track.append(set(), copy);
-    track.style.setProperty('--rv-time', Math.max(30, list.length * 9) + 's');
+    track.append(set(false), copy);
+    track.style.setProperty('--rv-time', Math.max(30, list.length * reps * 9) + 's');
     band.hidden = false;
   }
 
