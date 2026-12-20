@@ -1,6 +1,6 @@
 {
   // Simple page switcher: each "page" is a .view shown by the URL hash (#home, #prices, #about, #book)
-  const TITLES = { home: 'Cornwall Cat Care', prices: 'Prices | Cornwall Cat Care', about: 'About | Cornwall Cat Care', book: 'Book | Cornwall Cat Care' };
+  const TITLES = { home: 'Cat sitting in Newquay & St Newlyn East | Cornwall Cat Care', prices: 'Cat sitting prices | Cornwall Cat Care', about: 'About | Cornwall Cat Care', book: 'Book | Cornwall Cat Care' };
   const show = () => {
     const name = (location.hash || '#home').slice(1);
     const key = TITLES[name] ? name : 'home';

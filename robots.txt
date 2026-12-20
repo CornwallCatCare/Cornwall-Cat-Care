@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cornwallcatcare.co.uk/sitemap.xml
