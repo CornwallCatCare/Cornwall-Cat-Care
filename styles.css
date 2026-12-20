@@ -67,7 +67,7 @@ em{font-style:normal;color:var(--muted);font-size:14px}
 .ptable td{text-align:right;font:700 24px "Josefin Sans",sans-serif;color:var(--deep);white-space:nowrap}
 .extra{display:flex;gap:10px;flex-wrap:wrap}.extra span{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 14px;white-space:nowrap}
 .areas{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:28px}
-.areas h2{color:inherit}.areas .small{color:inherit}
+.areas h2{color:inherit}.areas .small{color:inherit}.areas a{color:inherit}
 
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:2px}
 
@@ -239,3 +239,14 @@ a.rv .rv-src{color:var(--deep);text-decoration:underline;text-underline-offset:3
   .rv{scroll-snap-align:start}
   .rv-copy{display:none}
 }
+
+/* Areas covered page (areas.html) */
+.ph-areas{background:var(--deep);color:var(--on-deep)}
+.area-list{background:var(--paper)}
+.area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.area-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.area-card h2{font-size:24px;margin-bottom:.4em}
+.area-card ul{list-style:none;padding:0;margin:0;columns:2;column-gap:16px}
+.area-card li{padding:3px 0;break-inside:avoid}
+.area-note{max-width:40em;margin:24px 0 0}
+@media (max-width:900px){.area-grid{grid-template-columns:minmax(0,1fr)}}

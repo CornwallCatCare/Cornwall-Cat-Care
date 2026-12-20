@@ -11,6 +11,9 @@ Static site (no build step) with a booking enquiry form, and live price estimate
 - `reviews.js` – the scrolling "What owners say" banner on Home (pauses on hover or tap, still for reduced motion). Reads a `Reviews` tab in the availability Google Sheet (see below); hidden while there are none. Add `?sample-reviews` to the URL to preview it with sample text
 - `terms.html` – terms of service and privacy notice (UK GDPR, consent to calls/texts/emails), linked from the footer. Anchors: #privacy, #contact-consent, #your-rights, #terms
 - `availability.html`, `availability.css`, `availability.js` – availability calendar (in the menu and footer, linked from Home and Book). Reads Allana's Google Sheet; shows sample dates until `availabilitySheet` is set in `config.js`. Add `?sheet=<share link>` to try a sheet first
+- `areas.html` – "Cat sitting around Newquay and St Newlyn East": the towns and villages covered (linked from Prices and the footer). Helps local Google searches
+- `analytics.js` – visitor stats with Cloudflare Web Analytics (see below)
+- `robots.txt`, `sitemap.xml` – tell Google which pages to list. Add new public pages to `sitemap.xml`
 - `config.js` – the Web3Forms access key that emails booking requests to Allana, and the availability Google Sheet link
 - `img/` – logo and photos
 - `BRAND.md`, `brand/` – brand guidelines; `node scripts/brand-check.mjs` checks the site against them
@@ -37,3 +40,17 @@ Per day: single visit £15, two visits £27, extended visit £22. Up to 2 cats i
 2. Row 1 headings: `Stars`, `Review`, `Name`, `Area`, `Platform`, `Link`.
 3. One row per review: stars 1 to 5, the words they wrote, their name as they're happy to be shown (`Sarah`), their village or town (`Newquay`, optional), where it was posted (`Facebook`, `Google`) and the link to the review. Platform can be left empty when there's a Facebook or Google link: the site works it out. Rows without a review or name are skipped; the card links to the review when there's an `https://` link.
 4. Only real reviews, with the reviewer's OK to show them. Delete a row to take a review down. With no rows, the banner is hidden.
+
+## Visitor stats (Cloudflare Web Analytics)
+Free, no cookies, so no cookie banner. Shows visits per page, and where people came from (Google, Facebook, Instagram, other sites).
+1. Sign up free at https://dash.cloudflare.com/sign-up (ideally with `hello@cornwallcatcare.co.uk`).
+2. Go to Analytics & Logs > Web Analytics > Add a site, enter `cornwallcatcare.co.uk`, and choose the JavaScript snippet option (not "automatic setup": the domain stays on GoDaddy and GitHub Pages).
+3. Copy the `token` value from the snippet and paste it into `config.js` as `cloudflareAnalyticsToken`.
+4. Open `https://cornwallcatcare.co.uk/?nostats` once on your own phone and computer so your own visits aren't counted (`?stats` undoes it).
+
+The page switcher on `index.html` uses `#prices`, `#about`, `#book`, so those show as visits to the home page.
+
+## Google search (Search Console and Business Profile)
+- **Google Search Console** (https://search.google.com/search-console) shows the words people searched for before clicking through to the site. Add a "Domain" property for `cornwallcatcare.co.uk`; it gives a TXT record to add in GoDaddy DNS. Then submit `https://cornwallcatcare.co.uk/sitemap.xml` under Sitemaps.
+- **Google Business Profile** (https://business.google.com) puts Cornwall Cat Care on Google Maps and in "cat sitter near me" results. Choose a service-area business (hides the home address) and list the same areas as `areas.html`. Reviews left there can go in the reviews banner too.
+- The business details Google reads (name, areas, prices) are in the `application/ld+json` block in the `<head>` of `index.html`. Keep its prices and areas in step with the Prices page and `areas.html`.
